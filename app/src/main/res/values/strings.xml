@@ -56,4 +56,15 @@
     <string name="system_detail_fmt">系统上报：xdpi %1$s / ydpi %2$s\n换算结果：1 mm ≈ %3$s px</string>
     <string name="reference_scale_fmt">当前标尺：1 mm ≈ %1$s px</string>
     <string name="reference_too_wide">标尺已到屏幕边缘，请向左拖动圆点缩小标尺</string>
+    <string name="help">帮助</string>
+    <string name="help_readme">使用说明</string>
+    <string name="help_github">GitHub 项目主页</string>
+    <string name="check_updates">检查更新</string>
+    <string name="checking_updates">正在检查更新…</string>
+    <string name="update_available">发现新版本 %1$s（当前 %2$s）。是否前往发布页下载？</string>
+    <string name="update_latest">当前已是最新版本（%1$s）。</string>
+    <string name="update_no_release">暂时没有正式发布版。</string>
+    <string name="update_failed">无法检查更新：网络超时、GitHub 不可用或请求受限，请稍后重试。</string>
+    <string name="update_download">前往下载</string>
+    <string name="open_browser_failed">无法打开浏览器，请手动访问：\n%1$s</string>
 </resources>

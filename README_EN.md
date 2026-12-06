@@ -121,3 +121,8 @@ app/src/main/java/com/toolbox/screenruler/
   - Fixed the physical-calibration panel overflowing the left edge because of negative margins.
   - Added launch tests for both screens and a real-layout screenshot test.
 - **1.0**: Initial release.
+
+## Help and updates
+
+The Help button at the top right opens the README, the GitHub project, or a manual update check. Only clicking Check for updates contacts GitHub for the latest stable release. Checks run off the UI thread, report network failures, and offer a release-page link for manual APK installation. Measuring remains available offline.
+

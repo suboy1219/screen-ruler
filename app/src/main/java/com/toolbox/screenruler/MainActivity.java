@@ -1,6 +1,13 @@
 package com.toolbox.screenruler;
 
 import android.app.Activity;
+import android.app.AlertDialog;
+import android.content.ActivityNotFoundException;
+import android.net.Uri;
+import android.widget.PopupMenu;
+import android.widget.Toast;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
@@ -11,6 +18,8 @@ import java.util.Locale;
 
 public class MainActivity extends Activity implements RulerView.Listener {
 
+    private final ExecutorService updateExecutor = Executors.newSingleThreadExecutor();
+    private boolean checkingUpdates;
     private RulerView ruler;
     private TextView distanceValue;
     private TextView readingSecondary;
@@ -62,6 +71,7 @@ public class MainActivity extends Activity implements RulerView.Listener {
         findViewById(R.id.nudge_plus_01).setOnClickListener(v -> ruler.nudgeSelected(0.1f));
         findViewById(R.id.nudge_plus_1).setOnClickListener(v -> ruler.nudgeSelected(1f));
 
+        findViewById(R.id.help_button).setOnClickListener(this::showHelp);
         updateModeUi();
         applyInsets();
     }
@@ -145,6 +155,73 @@ public class MainActivity extends Activity implements RulerView.Listener {
                 : R.drawable.bg_pill_selected);
         markerA.setTextColor(getColor(aSelected ? R.color.accent_dark : R.color.text_secondary));
         markerB.setTextColor(getColor(aSelected ? R.color.text_secondary : R.color.accent_dark));
+    }
+
+    private void showHelp(View anchor) {
+        PopupMenu menu = new PopupMenu(this, anchor);
+        menu.getMenu().add(R.string.help_readme).setOnMenuItemClickListener(item -> {
+            openUrl(UpdateChecker.PROJECT_URL + "#readme");
+            return true;
+        });
+        menu.getMenu().add(R.string.help_github).setOnMenuItemClickListener(item -> {
+            openUrl(UpdateChecker.PROJECT_URL);
+            return true;
+        });
+        menu.getMenu().add(checkingUpdates ? R.string.checking_updates : R.string.check_updates)
+                .setEnabled(!checkingUpdates).setOnMenuItemClickListener(item -> {
+                    checkForUpdates();
+                    return true;
+                });
+        menu.show();
+    }
+
+    private void checkForUpdates() {
+        if (checkingUpdates) return;
+        checkingUpdates = true;
+        Toast.makeText(this, R.string.checking_updates, Toast.LENGTH_SHORT).show();
+        updateExecutor.execute(() -> {
+            try {
+                UpdateChecker.Result result = UpdateChecker.check(BuildConfig.VERSION_NAME);
+                runOnUiThread(() -> {
+                    checkingUpdates = false;
+                    if (isFinishing() || isDestroyed()) return;
+                    AlertDialog.Builder dialog = new AlertDialog.Builder(this)
+                            .setTitle(R.string.check_updates)
+                            .setNegativeButton(android.R.string.cancel, null);
+                    if (result != null && result.newer) {
+                        dialog.setMessage(getString(R.string.update_available, result.tag, BuildConfig.VERSION_NAME))
+                                .setPositiveButton(R.string.update_download, (d, which) -> openUrl(result.releaseUrl));
+                    } else {
+                        dialog.setMessage(result == null ? getString(R.string.update_no_release)
+                                : getString(R.string.update_latest, BuildConfig.VERSION_NAME));
+                    }
+                    dialog.show();
+                });
+            } catch (Exception error) {
+                runOnUiThread(() -> {
+                    checkingUpdates = false;
+                    if (isFinishing() || isDestroyed()) return;
+                    new AlertDialog.Builder(this).setTitle(R.string.check_updates)
+                            .setMessage(R.string.update_failed).setPositiveButton(android.R.string.ok, null).show();
+                });
+            }
+        });
+    }
+
+    private void openUrl(String url) {
+        try {
+            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
+        } catch (ActivityNotFoundException error) {
+            new AlertDialog.Builder(this).setTitle(R.string.help)
+                    .setMessage(getString(R.string.open_browser_failed, url))
+                    .setPositiveButton(android.R.string.ok, null).show();
+        }
+    }
+
+    @Override
+    protected void onDestroy() {
+        updateExecutor.shutdownNow();
+        super.onDestroy();
     }
 
     private void applyInsets() {
