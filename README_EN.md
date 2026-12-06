@@ -1,5 +1,7 @@
 # Screen Ruler
 
+> **Upgrade notice: this release uses a different signing certificate from v1.0.1 and cannot update it in place. Record your calibration values, uninstall the old app, then install this APK. Uninstalling clears local calibration and settings; calibrate again after installation.**
+
 English | [中文](README.md)
 
 Turn an Android phone screen into a pocket millimeter ruler — handy for measuring small parts, paper, and hardware on the spot.
@@ -121,3 +123,7 @@ app/src/main/java/com/toolbox/screenruler/
   - Fixed the physical-calibration panel overflowing the left edge because of negative margins.
   - Added launch tests for both screens and a real-layout screenshot test.
 - **1.0**: Initial release.
+
+## Help and updates
+
+The Help button at the top right opens the README, the GitHub project, or a manual update check. Only clicking Check for updates contacts GitHub for the latest stable release. Checks run off the UI thread, report network failures, and offer a release-page link for manual APK installation. Measuring remains available offline.
