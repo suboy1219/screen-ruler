@@ -21,8 +21,8 @@ Turn an Android phone screen into a pocket millimeter ruler — handy for measur
   1. System parameters (default, no interaction)
   2. Physical reference (bank card short edge, 53.98 mm / 1 CNY coin, 25.00 mm)
   3. Enter the real display area size in millimeters
-- **Stored locally** — calibration lives in `SharedPreferences`; no network, no upload.
-- **Zero permissions** — no runtime permissions requested.
+- **Stored locally** — calibration lives in local `SharedPreferences`; nothing is uploaded.
+- **Permissions** — the app declares the Internet permission only for manual update checks; it requests no camera or storage runtime permissions, and measuring works offline.
 - **Keep screen on** — the display stays awake while measuring.
 
 ## Screenshots
@@ -46,13 +46,13 @@ Practical advice:
 
 ## Install
 
-Package: [`dist/ScreenRuler-1.0.1.apk`](dist/ScreenRuler-1.0.1.apk) (`minSdk 24`, `targetSdk 35`)
+Package: [`dist/ScreenRuler-1.0.2.apk`](dist/ScreenRuler-1.0.2.apk) (`minSdk 24`, `targetSdk 35`)
 
 ```powershell
-adb install -r dist\ScreenRuler-1.0.1.apk
+adb install -r dist\ScreenRuler-1.0.2.apk
 ```
 
-You can also copy the APK to the phone and tap it to install. The release build is signed with the local debug keystore for easy sideloading — replace it with your own keystore before distributing.
+You can also copy the APK to the phone and tap it to install. v1.0.2 uses a different signing certificate from v1.0.1 and cannot update in place; record your calibration values and uninstall the old version first. The release build is signed with the local debug keystore for easy sideloading — replace it with your own keystore before distributing.
 
 ## Usage
 
@@ -82,7 +82,7 @@ Outputs:
 
 ```text
 app\build\outputs\apk\release\app-release.apk
-dist\ScreenRuler-1.0.1.apk
+dist\ScreenRuler-1.0.2.apk
 ```
 
 ## Tests
@@ -117,6 +117,10 @@ app/src/main/java/com/toolbox/screenruler/
 
 ## Changelog
 
+- **1.0.2**
+  - Added manual update checks against this project's latest stable GitHub release, with a release-page link when a newer version exists.
+  - Added the user guide and GitHub project page to the Help menu.
+  - Uses a different signing certificate from v1.0.1; record calibration values and uninstall the old version before upgrading.
 - **1.0.1**
   - Fixed the crash on launch: `EdgeToEdge` called `window.getInsetsController()` before `setContentView`, when the `DecorView` did not exist yet, causing a `NullPointerException` on Android 11+.
   - Fixed the `cm` unit label overlapping the last tick in vertical mode.

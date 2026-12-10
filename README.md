@@ -6,6 +6,8 @@
 
 把 Android 手机屏幕变成一把随手可用的毫米直尺，适合临时测量小物件、纸片和配件。
 
+> **升级提醒：v1.0.2 使用与 v1.0.1 不同的签名，不能直接覆盖安装。请先记录校准参数，再卸载旧版并安装新版；卸载会清除本地校准和设置，安装后需要重新校准。**
+
 <p align="center">
   <img src="docs/screenshots/main-horizontal.png" width="270" alt="横向测量" />
   <img src="docs/screenshots/main-vertical.png" width="270" alt="纵向测量" />
@@ -21,8 +23,8 @@
   1. 系统参数（默认，免操作）
   2. 实物校准（银行卡短边 53.98 mm / 1 元硬币 25.00 mm）
   3. 输入屏幕显示区域的实际宽高（mm）
-- **本地保存**：校准结果存在 `SharedPreferences`，不联网、不上传。
-- **零权限**：不申请任何运行时权限。
+- **本地保存**：校准结果只存在本机 `SharedPreferences`，不会上传。
+- **权限说明**：只声明联网权限用于手动检查更新；不申请相机、存储等运行时权限，测量本身仍可离线使用。
 - **屏幕常亮**：测量过程中不会自动熄屏。
 
 ## 截图
@@ -46,13 +48,13 @@
 
 ## 安装
 
-安装包：[`dist/ScreenRuler-1.0.1.apk`](dist/ScreenRuler-1.0.1.apk)（`minSdk 24`，`targetSdk 35`）
+安装包：[`dist/ScreenRuler-1.0.2.apk`](dist/ScreenRuler-1.0.2.apk)（`minSdk 24`，`targetSdk 35`）
 
 ```powershell
-adb install -r dist\ScreenRuler-1.0.1.apk
+adb install -r dist\ScreenRuler-1.0.2.apk
 ```
 
-也可以把 APK 传到手机上直接点击安装。为方便侧载，release 包使用本机 debug 签名；正式分发前请替换为自己的 keystore。
+也可以把 APK 传到手机上直接点击安装。v1.0.2 与 v1.0.1 的签名不同，不能直接覆盖安装；请先记录校准参数，再卸载旧版。为方便侧载，release 包使用本机 debug 签名；正式分发前请替换为自己的 keystore。
 
 ## 使用
 
@@ -60,6 +62,10 @@ adb install -r dist\ScreenRuler-1.0.1.apk
 2. 拖动 A、B 两条线到物体两端，顶部实时显示距离。
 3. 需要更精确时，先点选 A 或 B，再用底部按键以 0.1 mm 步进微调。
 4. 点右上角状态胶囊进入校准页，选择一种方式后点“保存并应用”。
+
+## 帮助与更新
+
+主界面的帮助菜单提供使用说明、GitHub 项目主页和检测更新。只有主动点击检测更新时才会连接 GitHub，比较当前版本与最新正式发布版；发现新版后打开发布页手动下载。测量本身不依赖网络。
 
 ## 构建
 
@@ -82,7 +88,7 @@ cd D:\github\screen-ruler
 
 ```text
 app\build\outputs\apk\release\app-release.apk
-dist\ScreenRuler-1.0.1.apk
+dist\ScreenRuler-1.0.2.apk
 ```
 
 ## 测试
@@ -119,6 +125,10 @@ app/src/main/java/com/toolbox/screenruler/
 
 ## 变更记录
 
+- **1.0.2**
+  - 新增手动检查更新，通过本项目 GitHub Releases 比较最新正式版；发现新版后提供发布页入口。
+  - 帮助菜单新增使用说明和 GitHub 项目主页。
+  - 签名与 v1.0.1 不同，无法直接覆盖安装；升级前请记录校准参数并卸载旧版。
 - **1.0.1**
   - 修复点击图标立即闪退：`EdgeToEdge` 在 `setContentView` 前访问 `window.getInsetsController()`，此时 `DecorView` 尚未创建，Android 11+ 会抛 `NullPointerException`。
   - 修复纵向模式 `cm` 单位与末尾刻度重叠。
