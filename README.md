@@ -1,5 +1,7 @@
 # 屏幕直尺 · Screen Ruler
 
+**Screen Ruler is an Android on-screen ruler for measuring small objects in millimeters or inches, with horizontal and vertical scales and physical calibration.**
+
 > **升级提醒：本版本使用的签名与旧版 v1.0.1 不同，无法直接覆盖安装。请先记录校准参数，再卸载旧版并安装新版。卸载会清除本地校准和设置，安装后需要重新校准。**
 
 中文 | [English](README_EN.md)
