@@ -1,5 +1,7 @@
 # Screen Ruler
 
+**Project website:** [English](https://suboy1219.github.io/suboy/en/tools/screen-ruler/) · [简体中文](https://suboy1219.github.io/suboy/tools/screen-ruler/)
+
 > **Upgrade notice: this release uses a different signing certificate from v1.0.1 and cannot update it in place. Record your calibration values, uninstall the old app, then install this APK. Uninstalling clears local calibration and settings; calibrate again after installation.**
 
 English | [中文](README.md)
